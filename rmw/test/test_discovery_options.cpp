@@ -12,12 +12,15 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include <cstddef>
+
 #include "gmock/gmock.h"
 
 #include "rmw/discovery_options.h"
 
 #include "rcutils/allocator.h"
 #include "rmw/error_handling.h"
+#include "rmw/ret_types.h"
 
 TEST(discovery_options, zero_init_fini) {
   rmw_discovery_options_t dopts = rmw_get_zero_initialized_discovery_options();
@@ -125,6 +128,9 @@ TEST(discovery_options, copy_equal) {
   bool result = false;
   EXPECT_EQ(RMW_RET_OK, rmw_discovery_options_equal(&dopts1, &dopts2, &result));
   EXPECT_TRUE(result);
+
+  EXPECT_EQ(RMW_RET_OK, rmw_discovery_options_fini(&dopts1));
+  EXPECT_EQ(RMW_RET_OK, rmw_discovery_options_fini(&dopts2));
 }
 
 TEST(discovery_options, copy_invalid_args) {
@@ -154,4 +160,6 @@ TEST(discovery_options, copy_invalid_args) {
   rmw_reset_error();
   EXPECT_EQ(RMW_RET_INVALID_ARGUMENT, rmw_discovery_options_copy(&dopts2, &allocator, &dopts2));
   rmw_reset_error();
+
+  EXPECT_EQ(RMW_RET_OK, rmw_discovery_options_fini(&dopts1));
 }

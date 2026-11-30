@@ -2,15 +2,32 @@
 Changelog for package rmw
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 
-7.10.3 (2026-11-03)
+7.11.4 (2026-11-30)
 -------------------
-* Only apply fvisibility-inlines-hidden when language is CXX (`#418 <https://github.com/ros2/rmw/issues/418>`_) (`#435 <https://github.com/ros2/rmw/issues/435>`_)
-* Contributors: mergify[bot]
+* Make rmw_send_response take a const response (`#437 <https://github.com/ros2/rmw/issues/437>`_)
+* Fix memory leaks in discovery options and service endpoint info tests (`#438 <https://github.com/ros2/rmw/issues/438>`_)
+* Contributors: Michael Carroll, Ramon Wijnands
 
-7.10.2 (2026-08-31)
+7.11.3 (2026-11-03)
 -------------------
-* Add missing stdbool.h include to time.h (`#425 <https://github.com/ros2/rmw/issues/425>`_)
+* Remove custom ament_cppcheck usage. (`#436 <https://github.com/ros2/rmw/issues/436>`_)
+* Use the SPDX identifier Apache-2.0 in package.xml license tags (`#430 <https://github.com/ros2/rmw/issues/430>`_)
+* Include what you use (`#429 <https://github.com/ros2/rmw/issues/429>`_)
+* Contributors: Alejandro Hernández Cordero, Chris Lalancette, Michael Carroll
+
+7.11.2 (2026-09-07)
+-------------------
+* Add missing stdbool.h include to time.h (`#423 <https://github.com/ros2/rmw/issues/423>`_)
 * Contributors: banerjs-overland
+
+7.11.1 (2026-07-15)
+-------------------
+* use C++ 20 in default. (`#422 <https://github.com/ros2/rmw/issues/422>`_)
+* Only apply fvisibility-inlines-hidden when language is CXX (`#418 <https://github.com/ros2/rmw/issues/418>`_)
+* Contributors: Maurice Alexander Purnawan, Tomoya Fujita
+
+7.11.0 (2026-05-06)
+-------------------
 
 7.10.1 (2026-04-09)
 -------------------

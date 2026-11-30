@@ -94,6 +94,7 @@ extern "C"
 #include "rcutils/allocator.h"
 #include "rcutils/macros.h"
 #include "rcutils/types.h"
+#include "rcutils/types/string_array.h"
 
 #include "rosidl_runtime_c/message_type_support_struct.h"
 #include "rosidl_runtime_c/service_type_support_struct.h"
@@ -107,7 +108,11 @@ extern "C"
 #include "rmw/publisher_options.h"
 #include "rmw/qos_profiles.h"
 #include "rmw/dynamic_message_type_support.h"
+#include "rmw/ret_types.h"
+#include "rmw/serialized_message.h"
+#include "rmw/subscription_content_filter_options.h"
 #include "rmw/subscription_options.h"
+#include "rmw/time.h"
 #include "rmw/types.h"
 #include "rmw/visibility_control.h"
 
@@ -2424,7 +2429,7 @@ rmw_ret_t
 rmw_send_response(
   const rmw_service_t * service,
   rmw_request_id_t * request_header,
-  void * ros_response);
+  const void * ros_response);
 
 /// Retrieve the actual qos settings of the service's request subscription.
 /**
